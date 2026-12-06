@@ -81,8 +81,11 @@ stdenv.mkDerivation {
     export KALDI_DECODER_SRC_DIR="$PWD"
   '';
 
-  postInstall = ''
+  installPhase = ''
+    runHook preInstall
     mkdir -p $out/lib $out/include/kaldi-decoder
+    cp lib/libkaldi-decoder-core.a $out/lib/
     cp -r "$KALDI_DECODER_SRC_DIR/kaldi-decoder/csrc" $out/include/kaldi-decoder/
+    runHook postInstall
   '';
 }

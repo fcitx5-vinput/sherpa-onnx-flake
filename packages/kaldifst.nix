@@ -72,8 +72,11 @@ stdenv.mkDerivation {
     export KALDIFST_SRC_DIR="$PWD"
   '';
 
-  postInstall = ''
-    mkdir -p $out/include/kaldifst
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/lib $out/include/kaldifst
+    cp lib/libkaldifst_core.a $out/lib/
     cp -r "$KALDIFST_SRC_DIR/kaldifst/csrc" $out/include/kaldifst/
+    runHook postInstall
   '';
 }
