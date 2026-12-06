@@ -1,5 +1,5 @@
 diff --git a/sherpa-onnx/csrc/CMakeLists.txt b/sherpa-onnx/csrc/CMakeLists.txt
-index ec7ba6f..bf5649e 100755
+index 28713f5..0d53d6c 100755
 --- a/sherpa-onnx/csrc/CMakeLists.txt
 +++ b/sherpa-onnx/csrc/CMakeLists.txt
 @@ -10,6 +10,8 @@ if(SHERPA_ONNX_ENABLE_PYTHON)
@@ -11,7 +11,7 @@ index ec7ba6f..bf5649e 100755
  set(sources
    base64-decode.cc
    bbpe.cc
-@@ -361,12 +363,12 @@ add_library(sherpa-onnx-core STATIC ${sources})
+@@ -367,12 +369,12 @@ add_library(sherpa-onnx-core STATIC ${sources})
  
  
  if(WIN32 AND SHERPA_ONNX_LINK_D3D)
@@ -26,7 +26,7 @@ index ec7ba6f..bf5649e 100755
  endif()
  
  set_target_properties(
-@@ -384,17 +386,24 @@ if(APPLE)
+@@ -390,18 +392,26 @@ if(APPLE)
  endif()
  
  if(ANDROID)
@@ -38,11 +38,14 @@ index ec7ba6f..bf5649e 100755
 -  kaldi-native-fbank-core
 -  utf8proc
 -  kaldi-decoder-core
+-  kaldi-hmm-gmm-core
 -  ssentencepiece_core
 +  PUBLIC
 +    kaldi-native-fbank-core
 +    utf8proc
 +    kaldi-decoder-core
++    kaldi-hmm-gmm-core
++    kaldi_native_io_core
 +    ssentencepiece_core
 +    Eigen3::Eigen
 +    kaldifst_core
@@ -56,7 +59,7 @@ index ec7ba6f..bf5649e 100755
      hilog_ndk.z
      rawfile.z
    )
-@@ -402,15 +411,16 @@ endif()
+@@ -409,15 +419,16 @@ endif()
  
  if(SHERPA_ONNX_ENABLE_RKNN)
    if(DEFINED ENV{SHERPA_ONNX_RKNN_TOOLKIT2_LIB_DIR})
@@ -75,7 +78,7 @@ index ec7ba6f..bf5649e 100755
        -L$ENV{SHERPA_ONNX_AXERA_LIB_DIR}
        -lax_engine
        -lax_interpreter
-@@ -419,6 +429,7 @@ if(SHERPA_ONNX_ENABLE_AXERA)
+@@ -426,6 +437,7 @@ if(SHERPA_ONNX_ENABLE_AXERA)
      )
    else()
      target_link_libraries(sherpa-onnx-core
@@ -83,7 +86,7 @@ index ec7ba6f..bf5649e 100755
        ax_engine
        ax_interpreter
        ax_sys
-@@ -430,11 +441,13 @@ endif()
+@@ -437,11 +449,13 @@ endif()
  if(SHERPA_ONNX_ENABLE_AXCL)
    if(DEFINED ENV{SHERPA_ONNX_AXCL_LIB_DIR})
      target_link_libraries(sherpa-onnx-core
@@ -97,7 +100,7 @@ index ec7ba6f..bf5649e 100755
        axcl_rt
      )
    endif()
-@@ -443,6 +456,7 @@ endif()
+@@ -450,6 +464,7 @@ endif()
  if(SHERPA_ONNX_ENABLE_ASCEND_NPU)
      target_include_directories(sherpa-onnx-core PRIVATE ${ASCEND_TOOLKIT_HOME}/include)
      target_link_libraries(sherpa-onnx-core
@@ -105,7 +108,7 @@ index ec7ba6f..bf5649e 100755
        -L${ASCEND_TOOLKIT_HOME}/lib64
        -lascendcl
      )
-@@ -454,27 +468,27 @@ endif()
+@@ -461,27 +476,27 @@ endif()
  
  if(SHERPA_ONNX_ENABLE_SPACEMIT)
    if(TARGET spacemit_ep)
@@ -140,7 +143,7 @@ index ec7ba6f..bf5649e 100755
  
  if(SHERPA_ONNX_ENABLE_CHECK)
    target_compile_definitions(sherpa-onnx-core PUBLIC SHERPA_ONNX_ENABLE_CHECK=1)
-@@ -490,11 +504,11 @@ endif()
+@@ -497,11 +512,11 @@ endif()
  
  if(NOT BUILD_SHARED_LIBS AND CMAKE_SYSTEM_NAME STREQUAL Linux)
    # This is for linux arm32 and arm64

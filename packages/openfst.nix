@@ -1,6 +1,6 @@
 {
   stdenv,
-  fetchFromGitHub,
+  fetchurl,
   cmake,
   pkg-config,
   icu,
@@ -10,18 +10,19 @@
 
 stdenv.mkDerivation {
   pname = "openfst";
-  version = "2024-06-13";
+  version = "1.8.5-2026-07-09";
 
-  src = fetchFromGitHub {
-    owner = "csukuangfj";
-    repo = "openfst";
-    rev = "ae2489ec881e280030b79c5c368e11f9088d3115";
-    sha256 = "sha256-tFdt7jVV9UJUVVywHWVgSC5RtfoFABnmks8zec0vpdo=";
+  src = fetchurl {
+    url = "https://github.com/csukuangfj/openfst/archive/refs/tags/v1.8.5-2026-07-09.tar.gz";
+    sha256 = "2ff712a32952fcb01d351121a6bc8ccf4fdc6b2aa06ce8df2b3095dedd518c0e";
   };
 
   nativeBuildInputs = [
     cmake
     pkg-config
+  ];
+
+  buildInputs = [
     icu
     zlib
   ];
@@ -29,16 +30,12 @@ stdenv.mkDerivation {
   cmakeFlags = [
     "-DHAVE_BIN=OFF"
     "-DHAVE_SCRIPT=OFF"
+    "-DHAVE_FAR=ON"
     "-DHAVE_SPECIAL=OFF"
     "-DHAVE_PYTHON=OFF"
     "-DBUILD_USE_SOLUTION_FOLDERS=OFF"
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
     "-DBUILD_SHARED_LIBS=OFF"
+    "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
   ];
-
-  postPatch = ''
-    substituteInPlace src/include/fst/fst.h \
-    --replace 'impl.isymbols_->Copy()' 'std::unique_ptr<fst::SymbolTable>(impl.isymbols_->Copy())' \
-    --replace 'impl.osymbols_->Copy()' 'std::unique_ptr<fst::SymbolTable>(impl.osymbols_->Copy())'
-  '';
 }
