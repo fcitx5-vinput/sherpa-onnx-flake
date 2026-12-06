@@ -3,6 +3,7 @@
   fetchurl,
   cmake,
   pkg-config,
+  python3,
   openfst,
   ...
 }:
@@ -19,6 +20,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
   ];
 
   buildInputs = [

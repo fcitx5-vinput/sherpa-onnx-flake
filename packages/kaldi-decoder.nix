@@ -3,6 +3,7 @@
   fetchurl,
   cmake,
   pkg-config,
+  python3,
   kaldifst,
   eigen,
   openfst,
@@ -21,6 +22,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
   ];
 
   buildInputs = [
