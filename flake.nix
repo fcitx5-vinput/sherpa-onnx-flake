@@ -32,6 +32,7 @@
             kaldi-native-fbank = callPackage ./packages/kaldi-native-fbank.nix {
               inherit cargs kissfft;
             };
+            kaldi-native-io = callPackage ./packages/kaldi-native-io.nix { };
             nlohmann_json = callPackage ./packages/nlohmann-json.nix { };
             simple-sentencepiece = callPackage ./packages/simple-sentencepiece.nix { };
             utf8proc = callPackage ./packages/utf8proc.nix { };
@@ -40,6 +41,9 @@
             kaldi-decoder = callPackage ./packages/kaldi-decoder.nix {
               inherit openfst kaldifst;
             };
+            kaldi-hmm-gmm = callPackage ./packages/kaldi-hmm-gmm.nix {
+              inherit openfst kaldifst kaldi-decoder kaldi-native-io;
+            };
 
             sherpa-onnx = callPackage ./packages/sherpa-onnx.nix {
               inherit
@@ -47,6 +51,8 @@
                 kaldifst
                 kaldi-decoder
                 kaldi-native-fbank
+                kaldi-native-io
+                kaldi-hmm-gmm
                 nlohmann_json
                 simple-sentencepiece
                 utf8proc
