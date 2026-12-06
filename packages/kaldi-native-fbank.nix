@@ -54,6 +54,7 @@ stdenv.mkDerivation {
     EOF
 
     substituteInPlace kaldi-native-fbank/csrc/rfft.cc \
+      --replace '#include "kiss_fft.h"' '#include <kissfft/kiss_fft.h>' \
       --replace '#include "kiss_fftr.h"' '#include <kissfft/kiss_fftr.h>'
 
     substituteInPlace kaldi-native-fbank/csrc/CMakeLists.txt \
